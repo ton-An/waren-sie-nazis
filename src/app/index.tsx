@@ -1,23 +1,29 @@
-import * as Device from "expo-device";
-import {
-    Platform,
-    Pressable,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
-} from "react-native";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { router } from "expo-router";
 
+import { SearchBar } from "@/components/search-bar";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
-import { VectorIcon } from "expo-router";
-import { Ionicons } from "@react-native-vector-icons/ionicons";
-import { useTheme } from "@/hooks/use-theme";
+import { useAppDispatch } from "@/store/hooks";
+import { searchMembers } from "@/store/search-slice";
 
 export default function HomeScreen() {
-    const theme = useTheme();
+    const dispatch = useAppDispatch();
+    const [query, setQuery] = useState("");
+
+    function handleSearch() {
+        const searchTerm = query.trim();
+
+        if (searchTerm.length < 3) {
+            return;
+        }
+
+        void dispatch(searchMembers(searchTerm));
+        router.push({ pathname: "/results", params: { query: searchTerm } });
+    }
 
     return (
         <ThemedView style={styles.container}>
@@ -26,20 +32,12 @@ export default function HomeScreen() {
                     <ThemedText type="largeTitle" style={styles.title}>
                         Waren sie Nazis?
                     </ThemedText>
-                    <View
-                        style={[
-                            { backgroundColor: theme.backgroundElement },
-                            styles.searchBarContainer,
-                        ]}
-                    >
-                        <TextInput style={[{outlineColor: theme.backgroundSelected}, styles.searchBar]}></TextInput>
-                        <Pressable style={[{outlineColor: theme.backgroundSelected}, styles.searchPressable]} onPress={() => {}} >
-                            <Ionicons
-                                name="search"
-                                style={styles.searchBarIcon}
-                            />
-                        </Pressable>
-                    </View>
+                    <SearchBar
+                        onChangeText={setQuery}
+                        onSubmit={handleSearch}
+                        style={styles.searchBar}
+                        value={query}
+                    />
                 </View>
             </SafeAreaView>
         </ThemedView>
@@ -69,25 +67,8 @@ const styles = StyleSheet.create({
     title: {
         textAlign: "center",
     },
-    searchBarContainer: {
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "center",
-        borderRadius: 20,
-    },
-    searchPressable: {
-        borderRadius: 20,
-    },
-    searchBarIcon: {
-        fontSize: 18,
-        padding: Spacing.three,
-        borderRadius: 20,
-    },
     searchBar: {
-        minWidth: 500,
-        minHeight: 50,
-        paddingHorizontal: Spacing.three,
-        fontSize: 16,
-        borderRadius: 20,
+        width: "100%",
+        maxWidth: 550,
     },
 });
