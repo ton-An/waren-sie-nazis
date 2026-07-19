@@ -65,9 +65,11 @@ type DetailIcon =
     | "users";
 
 function DetailRow({ icon, value }: { icon: DetailIcon; value: string }) {
+    const theme = useTheme();
+
     return (
         <View style={styles.detailRow}>
-            <Lucide name={icon} />
+            <Lucide color={theme.textSecondary} name={icon} size={17} />
             <ThemedText
                 selectable
                 style={styles.detailText}
@@ -93,7 +95,7 @@ export function MemberResultCard({ member }: MemberResultCardProps) {
 
     return (
         <View
-            style={[styles.card, { borderColor: theme.backgroundSelected }]}
+            style={[styles.card, { borderColor: theme.border }]}
         >
             <ThemedText selectable type="smallBold">
                 {displayName(member)}
@@ -135,8 +137,7 @@ const styles = StyleSheet.create({
         gap: Spacing.two,
         paddingHorizontal: Spacing.three,
         paddingVertical: Spacing.four,
-        borderBottomWidth: 2,
-        borderStyle: "dashed",
+        borderBottomWidth: 1,
     },
     details: {
         flexDirection: "row",

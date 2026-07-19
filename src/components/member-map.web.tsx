@@ -6,6 +6,7 @@ import { StyleSheet, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
 import type { MemberMapProps } from "@/components/member-map";
+import { useTheme } from "@/hooks/use-theme";
 
 type ReactLeafletModule = typeof import("react-leaflet");
 
@@ -51,6 +52,7 @@ function LoadedMap({
     points: MapPoint[];
 }) {
     const { CircleMarker, MapContainer, Popup, TileLayer, useMap } = leaflet;
+    const theme = useTheme();
 
     return (
         <MapContainer center={germanyCenter} style={mapStyle} zoom={6}>
@@ -64,9 +66,9 @@ function LoadedMap({
                     center={point.position}
                     key={point.id}
                     pathOptions={{
-                        color: "#a65300",
-                        fillColor: "#ffc67d",
-                        fillOpacity: 0.85,
+                        color: theme.mapMarkerBorder,
+                        fillColor: theme.mapMarker,
+                        fillOpacity: 0.88,
                     }}
                     radius={8}
                 >

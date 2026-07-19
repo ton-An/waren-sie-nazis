@@ -73,8 +73,8 @@ export default function ResultsScreen() {
                 style={[
                     styles.resultsPane,
                     {
-                        backgroundColor: theme.background,
-                        borderColor: theme.backgroundSelected,
+                        backgroundColor: theme.surface,
+                        borderColor: theme.border,
                     },
                     isWide ? styles.resultsPaneWide : styles.resultsPaneNarrow,
                 ]}

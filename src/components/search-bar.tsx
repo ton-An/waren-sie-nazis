@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Lucide } from "@react-native-vector-icons/lucide";
 import {
     ActivityIndicator,
@@ -37,6 +38,8 @@ export function SearchBar({
     inputStyle,
 }: SearchBarProps) {
     const theme = useTheme();
+    const [isInputFocused, setIsInputFocused] = useState(false);
+    const [isButtonFocused, setIsButtonFocused] = useState(false);
     const isDisabled =
         disabled || loading || value.trim().length < minimumQueryLength;
 
@@ -44,7 +47,12 @@ export function SearchBar({
         <View
             style={[
                 styles.container,
-                { backgroundColor: theme.backgroundElement },
+                {
+                    backgroundColor: theme.surfaceElevated,
+                    borderColor: isInputFocused
+                        ? theme.accent
+                        : theme.controlBorder,
+                },
                 style,
             ]}
         >
@@ -53,13 +61,15 @@ export function SearchBar({
                 autoCapitalize="words"
                 autoCorrect={false}
                 onChangeText={onChangeText}
+                onBlur={() => setIsInputFocused(false)}
+                onFocus={() => setIsInputFocused(true)}
                 onSubmitEditing={onSubmit}
                 returnKeyType="search"
                 style={[
                     styles.input,
                     {
                         color: theme.text,
-                        outlineColor: theme.backgroundSelected,
+                        outlineColor: "transparent",
                     },
                     inputStyle,
                 ]}
@@ -70,18 +80,40 @@ export function SearchBar({
                 accessibilityRole="button"
                 accessibilityState={{ busy: loading, disabled: isDisabled }}
                 disabled={isDisabled}
+                onBlur={() => setIsButtonFocused(false)}
+                onFocus={() => setIsButtonFocused(true)}
                 onPress={onSubmit}
-                style={styles.button}
+                style={({ pressed }) => [
+                    styles.button,
+                    {
+                        backgroundColor: isDisabled
+                            ? "transparent"
+                            : pressed
+                              ? theme.accent
+                              : theme.accentSoft,
+                        outlineColor: isButtonFocused
+                            ? theme.accent
+                            : "transparent",
+                    },
+                ]}
             >
-                {loading ? (
-                    <ActivityIndicator color={theme.text} size="small" />
-                ) : (
-                    <Lucide
-                        color={theme.text}
-                        name="search"
-                        size={18}
-                    />
-                )}
+                {({ pressed }) =>
+                    loading ? (
+                        <ActivityIndicator color={theme.accent} size="small" />
+                    ) : (
+                        <Lucide
+                            color={
+                                isDisabled
+                                    ? theme.textSecondary
+                                    : pressed
+                                      ? theme.onAccent
+                                      : theme.accent
+                            }
+                            name="search"
+                            size={18}
+                        />
+                    )
+                }
             </Pressable>
         </View>
     );
@@ -93,6 +125,8 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         borderRadius: 20,
+        borderCurve: "continuous",
+        borderWidth: 1,
         overflow: "hidden",
     },
     input: {
@@ -109,5 +143,8 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         borderRadius: 20,
+        outlineOffset: -3,
+        outlineStyle: "solid",
+        outlineWidth: 2,
     },
 });

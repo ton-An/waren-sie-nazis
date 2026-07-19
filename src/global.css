@@ -7,3 +7,13 @@
   --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
 }
+
+.leaflet-tile-pane {
+  filter: saturate(0.58) sepia(0.08) contrast(0.94) brightness(1.03);
+}
+
+@media (prefers-color-scheme: dark) {
+  .leaflet-tile-pane {
+    filter: saturate(0.45) sepia(0.06) contrast(0.9) brightness(0.68);
+  }
+}
