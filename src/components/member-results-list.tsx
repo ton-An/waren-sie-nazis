@@ -57,19 +57,17 @@ export function MemberResultsList({
 
 const styles = StyleSheet.create({
     list: {
-        borderRadius: 16,
-        overflow: "hidden",
+        borderRadius: Radii.three,
     },
     content: {
         flexGrow: 1,
-        gap: Spacing.two,
+        gap: Spacing.three,
         paddingBottom: Spacing.four,
         borderRadius: Radii.four,
-
     },
     resultCount: {
         marginTop: Spacing.one,
-        paddingBottom: Spacing.one,
+        paddingHorizontal: Spacing.one,
         fontVariant: ["tabular-nums"],
     },
 });
